@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Prevent crash when multiple extensions or the hosting sandbox try to redefine window.ethereum
+      (function() {
+        const originalDefineProperty = Object.defineProperty;
+        Object.defineProperty = function(obj, prop, descriptor) {
+          if (obj === window && prop === 'ethereum') {
+            try {
+              const existing = Object.getOwnPropertyDescriptor(window, 'ethereum');
+              if (existing && !existing.configurable) {
+                console.warn("Prevented redefining non-configurable property: ethereum");
+                if ('value' in descriptor) {
+                  try {
+                    window.ethereum = descriptor.value;
+                  } catch (err) {
+                    console.warn("Could not write to non-configurable property 'ethereum':", err);
+                  }
+                }
+                return window;
+              }
+            } catch (e) {
+              // Ignore descriptor access errors
+            }
+          }
+          return originalDefineProperty.apply(this, arguments);
+        };
+
+        const originalDefineProperties = Object.defineProperties;
+        Object.defineProperties = function(obj, props) {
+          if (obj === window && props && 'ethereum' in props) {
+            try {
+              const existing = Object.getOwnPropertyDescriptor(window, 'ethereum');
+              if (existing && !existing.configurable) {
+                console.warn("Prevented redefining non-configurable property via defineProperties: ethereum");
+                const descriptor = props.ethereum;
+                if ('value' in descriptor) {
+                  try {
+                    window.ethereum = descriptor.value;
+                  } catch (err) {
+                    console.warn("Could not write to non-configurable property 'ethereum':", err);
+                  }
+                }
+                const cleanProps = { ...props };
+                delete cleanProps.ethereum;
+                return originalDefineProperties.call(this, obj, cleanProps);
+              }
+            } catch (e) {
+              // Ignore descriptor access errors
+            }
+          }
+          return originalDefineProperties.apply(this, arguments);
+        };
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

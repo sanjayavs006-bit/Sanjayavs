@@ -1,0 +1,6 @@
+{
+  "name": "Concrete Protocol",
+  "description": "A premium, minimalist educational and informational platform for Concrete Protocol—covering automated vaults, ctAssets, custody integration, and community progression.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
