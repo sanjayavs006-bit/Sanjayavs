@@ -61,9 +61,9 @@ export default function Hero({ onLearnMore, onExploreGuides }: HeroProps) {
             </button>
             <button
               onClick={onExploreGuides}
-              className="flex items-center justify-center gap-2 px-8 py-4 border border-[#E5E5E5] rounded-sm text-sm font-semibold hover:bg-[#F3F1EE] transition-colors cursor-pointer bg-white"
+              className="flex items-center justify-center gap-2 px-8 py-4 border border-[#111111] rounded-sm text-sm font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition-all duration-300 cursor-pointer bg-white"
             >
-              <BookOpen className="w-4 h-4 text-[#666666]" />
+              <BookOpen className="w-4 h-4 text-current" />
               Explore Guides
             </button>
           </motion.div>
@@ -390,11 +390,6 @@ export default function Hero({ onLearnMore, onExploreGuides }: HeroProps) {
             />
           </g>
         </svg>
-      </div>
-
-      {/* Background design accents (grids/lines that mimic blueprints) */}
-      <div className="absolute inset-0 z-[1] pointer-events-none opacity-40">
-        <div className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(to_right,#e5e5e5_1px,transparent_1px),linear-gradient(to_bottom,#e5e5e5_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#292524_1px,transparent_1px),linear-gradient(to_bottom,#292524_1px,transparent_1px)] bg-[size:4rem_4rem]" />
       </div>
     </section>
   );

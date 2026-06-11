@@ -11,14 +11,14 @@ export default function Footer({ onNavigate, onOpenDocs }: FooterProps) {
   const links = {
     protocol: [
       { name: 'About Vaults', target: 'about' },
-      { name: 'Core Earn Strategy', target: 'products' },
-      { name: 'How It Works', target: 'how-it-works' },
+      { name: 'Core Earn Strategy', target: 'products-earn' },
+      { name: 'How It Works', target: 'home' },
       { name: 'Security Measures', target: 'about' }
     ],
     community: [
-      { name: 'Progression Roles', target: 'community' },
+      { name: 'Progression Roles', target: 'roles-rewards' },
       { name: 'Bags Rewards system', target: 'community' },
-      { name: 'Weekly Articles', target: 'guides' },
+      { name: 'Weekly Articles', target: 'weekly-articles' },
       { name: 'FAQs Support', target: 'faq' }
     ],
     developer: [
@@ -37,7 +37,7 @@ export default function Footer({ onNavigate, onOpenDocs }: FooterProps) {
           
           {/* Column 1: Brand & tagline */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => onNavigate('hero')}>
+            <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => onNavigate('home')}>
               <div className="w-8 h-8 rounded-sm bg-[#7C3AED] flex items-center justify-center text-white font-mono font-bold text-base">
                 C
               </div>

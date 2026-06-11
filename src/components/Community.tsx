@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import ConcreteWatermark from './ConcreteWatermark';
 import { Users, Award, ShieldAlert, Sparkles, TrendingUp, Calendar, Heart, Share2, HelpCircle } from 'lucide-react';
 import { COMMUNITY_ROLES } from '../data/content';
 
@@ -14,8 +15,9 @@ export default function Community() {
   }, [levelVal]);
 
   return (
-    <section id="community" className="py-14 sm:py-20 lg:py-28 bg-[#F3F1EE] border-t border-[#E5E5E5] px-6">
-      <div className="max-w-7xl mx-auto">
+    <section id="community" className="relative overflow-hidden py-14 sm:py-20 lg:py-28 bg-[#FAF9F6] border-t border-[#E5E5E5] px-6">
+      <ConcreteWatermark className="absolute right-4 bottom-4 md:right-16 md:bottom-16 w-32 md:w-56 aspect-[200/440] opacity-[0.055] dark:opacity-[0.035] pointer-events-none z-0" />
+      <div className="relative z-10 max-w-7xl mx-auto">
         
         {/* Section Header */}
         <div className="max-w-2xl text-left mb-12 sm:mb-16">
@@ -97,7 +99,7 @@ export default function Community() {
                 </div>
                 {/* Milestone flag */}
                 <div className="h-10 px-3.5 bg-white border border-[#E5E5E5] rounded-sm flex items-center justify-center font-mono text-xs font-bold text-[#7C3AED]">
-                  {levelVal >= 40 ? '🔱 Moais T' : levelVal >= 30 ? '🎖️ Access T' : levelVal >= 25 ? 'Veteran 25' : levelVal >= 17 ? 'Milestone 17' : levelVal >= 10 ? 'Milestone 10' : 'Novice 5'}
+                  {levelVal >= 30 ? '🎖️ Access T' : levelVal >= 25 ? 'Veteran 25' : levelVal >= 17 ? 'Milestone 17' : levelVal >= 10 ? 'Milestone 10' : 'Novice 5'}
                 </div>
               </div>
 
@@ -106,7 +108,7 @@ export default function Community() {
                 <input
                   type="range"
                   min="1"
-                  max="40"
+                  max="30"
                   value={levelVal}
                   onChange={(e) => setLevelVal(Number(e.target.value))}
                   className="w-full h-2 bg-[#F3F1EE] rounded-sm appearance-none cursor-pointer accent-[#7C3AED]"
@@ -121,7 +123,6 @@ export default function Community() {
                   <span>Lvl 17</span>
                   <span>Lvl 25</span>
                   <span>Lvl 30</span>
-                  <span>Lvl 40</span>
                 </div>
               </div>
             </div>
@@ -144,12 +145,7 @@ export default function Community() {
                     <svg viewBox="0 0 100 120" className="w-24 h-28 drop-shadow-[0_8px_16px_rgba(124,58,237,0.15)]">
                       <defs>
                         <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                          {levelVal >= 40 ? (
-                            <>
-                              <stop offset="0%" style={{ stopColor: 'var(--theme-accent)' }} />
-                              <stop offset="100%" stopColor="#111111" />
-                            </>
-                          ) : levelVal >= 30 ? (
+                          {levelVal >= 30 ? (
                             <>
                               <stop offset="0%" stopColor="#C084FC" />
                               <stop offset="100%" style={{ stopColor: 'var(--theme-accent)' }} />
@@ -203,9 +199,15 @@ export default function Community() {
                     {/* Bags Claim Payout estimate */}
                     <div className="p-3 bg-white border border-[#E5E5E5] rounded-sm flex justify-between items-center text-xs">
                       <span className="font-bold text-[#111111] uppercase tracking-wide">BAGS REWARD PAYOUT:</span>
-                      <span className="font-mono text-sm font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-sm">
-                        +{activeRole.bagsReward} Bags
-                      </span>
+                      {activeRole.roleName === 'Access Tier' ? (
+                        <span className="font-mono text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-sm border border-amber-200 uppercase tracking-wider">
+                          Unrevealed
+                        </span>
+                      ) : (
+                        <span className="font-mono text-sm font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-sm">
+                          +{activeRole.bagsReward} Bags
+                        </span>
+                      )}
                     </div>
 
                     {/* Requirements check list */}

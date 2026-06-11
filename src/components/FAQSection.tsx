@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import ConcreteWatermark from './ConcreteWatermark';
 import { Search, ChevronDown, HelpCircle, FileQuestion, Sparkles } from 'lucide-react';
 import { FAQS } from '../data/content';
 
@@ -31,8 +32,9 @@ export default function FAQSection() {
   };
 
   return (
-    <section id="faq" className="py-14 sm:py-20 lg:py-28 bg-[#F8F7F5] px-6">
-      <div className="max-w-4xl mx-auto">
+    <section id="faq" className="relative overflow-hidden py-14 sm:py-20 lg:py-28 bg-[#FCFBFA] px-6">
+      <ConcreteWatermark className="absolute right-4 bottom-4 md:right-16 md:bottom-16 w-32 md:w-56 aspect-[200/440] opacity-[0.055] dark:opacity-[0.035] pointer-events-none z-0" />
+      <div className="relative z-10 max-w-4xl mx-auto">
         
         {/* Section Header */}
         <div className="max-w-2xl text-left mb-12 sm:mb-16 mx-auto sm:text-center flex flex-col sm:items-center">

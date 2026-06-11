@@ -1,11 +1,13 @@
 import { Cpu, ShieldAlert, KeyRound, Check } from 'lucide-react';
 import { DEFI_PROBLEMS } from '../data/content';
 import { motion } from 'motion/react';
+import ConcreteWatermark from './ConcreteWatermark';
 
 export default function DefiProblems() {
   return (
-    <section className="py-14 sm:py-20 lg:py-28 bg-[#F8F7F5] px-6">
-      <div className="max-w-7xl mx-auto">
+    <section id="problems" className="relative overflow-hidden py-14 sm:py-20 lg:py-28 bg-[#FAF9F6] px-6">
+      <ConcreteWatermark className="absolute right-4 bottom-4 md:right-16 md:bottom-16 w-32 md:w-56 aspect-[200/440] opacity-[0.055] dark:opacity-[0.035] pointer-events-none z-0" />
+      <div className="relative z-10 max-w-7xl mx-auto">
         
         {/* Section Header */}
         <div className="max-w-2xl text-left mb-12 sm:mb-16">

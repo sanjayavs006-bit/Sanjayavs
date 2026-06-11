@@ -135,21 +135,9 @@ export const COMMUNITY_ROLES: CommunityRole[] = [
     type: 'access',
     description: 'An exceptionally respected, hand-selected role chosen for high quality community service.',
     requirements: [
-      'Earn natural nominations from current Access and Moais members',
+      'Earn natural nominations from current Access members',
       'Consistently assist new users and coordinate discussions',
       'Actively build informative threads and explainers on social platforms'
-    ]
-  },
-  {
-    level: 40, // Moais tier
-    roleName: 'Moais',
-    bagsReward: 5000,
-    type: 'premium',
-    description: 'The highest pinnacle of governance and content recognition inside the Concrete community.',
-    requirements: [
-      'Nominated via governance or supreme team consensus',
-      'Author outstanding articles, complex research guides or developer tools',
-      'Pioneer community progression and lead key long-term events'
     ]
   }
 ];
@@ -332,8 +320,7 @@ The Concrete Protocol community thrives on high-quality human participation, edu
 *Note: Once you hit Level 5, 10, 17 or 25 on our connected Discord activities, you must verify your profile status on this website to manually claim your reward Bags.*
 
 #### Selected Access Tiers:
-*   **Access Tier:** Highly-coveted position awarded based on organic contributions, consistent positive presence, and educational initiatives. Candidates are nominated directly by existing Access or Moais members.
-*   **Moais Tier:** The absolute premium circle of recognition. Reserved for members who continuously create foundational value, build explainer content, compile code, and represent Concrete across the financial Web.`
+*   **Access Tier:** Highly-coveted position awarded based on organic contributions, consistent positive presence, and educational initiatives. Candidates are nominated directly by existing Access members.`
   },
   {
     id: 'faq-guide',
@@ -353,6 +340,251 @@ It enables authorized custodian hardware modules (HSMs) to interact programmatic
 
 #### How often do vaults rebalance?
 Vaults analyze market rates continuously. Safe, transaction-optimized rebalancings occur when rate fluctuations are large enough to exceed transition gas costs, guaranteeing optimum yield returns.`
+  },
+  {
+    id: 'defi-intro',
+    title: 'DeFi Basics & Architecture',
+    category: 'DeFi Knowledge Hub',
+    iconName: 'BookOpen',
+    content: `### Understanding Decentralized Finance (DeFi)
+
+Decentralized Finance (DeFi) is a blockchain-powered financial ecosystem that allows people to access financial services without relying on traditional intermediaries such as banks, brokers, payment processors, or centralized institutions.
+
+Through smart contracts, users can:
+*   Earn yield
+*   Lend assets
+*   Borrow assets
+*   Trade cryptocurrencies
+*   Provide liquidity
+*   Stake tokens
+*   Participate in decentralized governance
+
+All while maintaining ownership and control of their funds.
+
+#### Traditional Finance vs DeFi:
+*   **Traditional Finance:** Relies on centralized entities such as banks, payment processors, governments, brokerage firms, and financial institutions.
+*   **Decentralized Finance:** Operates through decentralized blockchain networks and smart contracts.
+
+#### Traditional Finance Characteristics:
+*   Limited operating hours
+*   Geographic restrictions
+*   Approval requirements
+*   Multiple intermediaries
+*   Higher fees
+
+#### Decentralized Finance Characteristics:
+*   Open 24/7
+*   Global accessibility
+*   Permissionless participation
+*   Increased transparency
+*   User-controlled assets (non-custodial)`
+  },
+  {
+    id: 'defi-mechanics',
+    title: 'How DeFi Works: Pools & Contracts',
+    category: 'DeFi Knowledge Hub',
+    iconName: 'Cpu',
+    content: `### How DeFi Works
+
+At the core of DeFi are **Smart Contracts**. These are self-executing programs deployed on blockchains that automatically perform actions when predetermined conditions are met.
+
+#### Core Benefits:
+*   No middlemen
+*   Automated execution
+*   Absolute transparency
+*   Security through code
+*   Reduced operational costs
+
+#### What are Liquidity Pools?
+Liquidity pools are collections of assets locked within smart contracts. They provide liquidity for decentralized exchanges. Users who provide liquidity may earn:
+*   Trading fees
+*   Protocol incentives
+*   Additional rewards
+
+Common examples include Uniswap Pools, Curve Pools, and Balancer Pools.
+
+#### What are Stablecoins?
+Stablecoins are cryptocurrencies designed to maintain a stable value. Common examples include USDC, USDT, and DAI. They provide:
+*   Reduced volatility
+*   Easier accounting
+*   Frictionless usage across DeFi
+
+#### What is TVL?
+TVL stands for **Total Value Locked**. It measures the total amount of assets deposited into a protocol. Higher TVL often indicates:
+*   Greater adoption
+*   More liquidity
+*   Increased ecosystem participation
+
+#### What are Governance Tokens?
+Governance tokens allow holders to participate in protocol decisions. Token holders may vote on:
+*   Protocol upgrades
+*   Fee structures
+*   Treasury usage
+*   Ecosystem initiatives
+
+Governance creates community-driven development.`
+  },
+  {
+    id: 'defi-yield-opt',
+    title: 'Yield, APY & Vault Optimizers',
+    category: 'DeFi Knowledge Hub',
+    iconName: 'DollarSign',
+    content: `### Understanding Yield & APY
+
+Yield represents the foundation of wealth generation on-chain. Capital routing leverages automated aggregators to capture optimum rates.
+
+#### What is Yield?
+Yield refers to the return earned on deposited assets.
+
+For example, if you deposit $1,000 with a 10% annual yield, after one year you will have $1,100. The additional $100 represents yield generated from organic protocol activity.
+
+#### What is APY?
+APY stands for **Annual Percentage Yield**. APY includes the effects of compounding. 10% APY means earnings are continuously added back into your position, generating additional returns over time. Note that higher APYs often come with higher levels of risk.
+
+#### What is Yield Farming?
+Yield farming involves allocating capital to various protocols to maximize returns. Users move funds between opportunities to capture the highest available yield.
+
+#### Core Benefits of Yield Farming:
+*   Potentially higher returns
+
+#### Major Risks of Yield Farming:
+*   Smart contract risk
+*   Impermanent loss
+*   Market volatility
+*   Increased complexity
+
+#### What are Vaults?
+Vaults are automated investment strategies. Users deposit assets into a vault, and the vault automatically:
+*   Allocates capital
+*   Monitors opportunities
+*   Rebalances positions
+*   Optimizes returns
+
+Vaults reduce the need for manual management.
+
+#### What is Yield Optimization?
+Yield optimization is the process of moving capital to the most efficient opportunities available. Instead of manually chasing returns, automated systems can:
+*   Compare strategies
+*   Rebalance positions
+*   Improve efficiency
+
+Protocols such as Concrete specialize in automated yield optimization.
+
+#### What are Yield Aggregators?
+Yield aggregators collect opportunities from multiple protocols and automatically allocate capital. They offer:
+*   Reduced complexity
+*   Improved efficiency
+*   Automated management
+
+Examples include automated vault systems and optimization protocols.`
+  },
+  {
+    id: 'defi-lend-borrow',
+    title: 'Lending, Borrowing & Collateral',
+    category: 'DeFi Knowledge Hub',
+    iconName: 'Calculator',
+    content: `### Debt Infrastructure: Lending & Borrowing
+
+DeFi lending allows users to act as vaults or credit facilities themselves, utilizing transparent mathematical margins.
+
+#### What is Lending?
+Lending allows users to deposit assets into a protocol and earn returns. The protocol then lends those assets to borrowers. Popular examples include Aave, Compound, and Morpho.
+
+#### Core Benefits of Lending:
+*   Passive income
+*   Capital utilization
+*   Liquidity provision
+
+#### What is Borrowing?
+Borrowing allows users to access liquidity without selling their assets.
+
+For example, if you own ETH but need USDC, instead of selling ETH you can deposit ETH as collateral and borrow USDC against it.
+
+#### Core Benefits of Borrowing:
+*   Maintain asset exposure
+*   Access liquidity
+*   Improve capital efficiency
+
+#### What is Collateral?
+Collateral is an asset pledged to secure a loan. For example, depositing $1,000 ETH lets you borrow $500 USDC. ETH serves as collateral for the loan, protecting lenders against borrower default.
+
+#### What is Liquidation?
+Liquidation occurs when collateral value falls below required safety thresholds.
+
+For example, if you deposit ETH worth $1,000 and borrow $700, and the ETH price drops significantly, your collateral ratio becomes unsafe. The protocol may automatically liquidate part of your position to protect lenders. Liquidation is one of the biggest risks in DeFi.`
+  },
+  {
+    id: 'defi-staking',
+    title: 'Staking & Restaking Pathways',
+    category: 'DeFi Knowledge Hub',
+    iconName: 'Coins',
+    content: `### Security and Restaking Channels
+
+Modern Proof-of-Stake protocols utilize native capital locking to defend ledger integrity, giving rise to multi-layered reward rates.
+
+#### What is Staking?
+Staking involves locking assets to help secure a blockchain network. Participants receive rewards for contributing to network security.
+
+#### Core Benefits of Staking:
+*   Passive income
+*   Network participation
+*   Long-term ecosystem support
+
+#### What is Restaking?
+Restaking allows already staked assets to secure additional protocols.
+
+#### Core Benefits of Restaking:
+*   Additional yield opportunities
+
+#### Major Risks of Restaking:
+*   Additional exposure
+*   More complex risk profiles`
+  },
+  {
+    id: 'defi-future-risks',
+    title: 'Benefits, Risks & Future Trends',
+    category: 'DeFi Knowledge Hub',
+    iconName: 'Compass',
+    content: `### Benefits, Challenges, & The Future
+
+The architecture of decentralized protocols marks a generational leap, yet participants must stay cognizant of systemic risks.
+
+#### Common Risks in DeFi:
+1.  **Smart Contract Risk:** Code vulnerabilities may result in exploits.
+2.  **Market Risk:** Asset prices may fluctuate significantly.
+3.  **Liquidation Risk:** Borrowed positions may be liquidated.
+4.  **Liquidity Risk:** Assets may become difficult to withdraw.
+5.  **Protocol Risk:** A protocol may fail due to technical or operational issues.
+
+#### Core Benefits of DeFi:
+*   Global accessibility
+*   24/7 operation
+*   Unrivaled transparency
+*   User ownership
+*   Financial innovation
+*   Increased efficiency
+*   Reduced reliance on intermediaries
+
+#### Core Challenges of DeFi:
+*   Complexity
+*   Security risks
+*   Volatility
+*   Learning curve
+*   Regulatory uncertainty
+
+#### The Future of DeFi:
+The next generation of DeFi focuses on:
+*   Automation
+*   Institutional adoption
+*   Improved user experience
+*   Better risk management
+*   Cross-chain interoperability
+*   Scalable infrastructure
+
+Protocols like Concrete aim to simplify these experiences by making DeFi more accessible, efficient, and user-friendly.
+
+#### Final Thoughts:
+DeFi represents one of the most significant innovations in modern finance. By removing intermediaries and leveraging blockchain technology, decentralized finance enables users to access financial opportunities that were previously restricted to traditional institutions. Understanding these concepts provides the foundation needed to explore advanced protocols, automated vaults, institutional infrastructure, and the broader future of on-chain finance.`
   }
 ];
 
